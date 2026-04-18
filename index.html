@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EliosChat — Télécharger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #32AB8E;
+      --primary-dark: #2A9277;
+      --background: #F5F7FA;
+      --surface: #FFFFFF;
+      --text: #000000;
+      --text-light: #6C757D;
+      --border: rgba(0,0,0,0.1);
+      --shadow: 0 0 1.5px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+      --radius: 16px;
+    }
+
+    body {
+      font-family: "Arimo", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    header img { width: 36px; height: 36px; border-radius: 10px; }
+    header span { font-size: 18px; font-weight: 700; }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 48px;
+      max-width: 600px;
+    }
+
+    .hero img {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-light);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      padding: 0 20px 80px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-icon {
+      font-size: 48px;
+      line-height: 1;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: var(--background);
+      border: 0.5px solid var(--border);
+      color: var(--text-light);
+    }
+
+    .badge.unavailable {
+      background: #fdecea;
+      color: #d32f2f;
+      border-color: #d32f2f;
+    }
+
+    .badge.new {
+      background: #e6f7f3;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Arimo", sans-serif;
+      transition: opacity 0.1s, transform 0.1s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.97); opacity: 0.8; }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: var(--background); color: var(--text); border: 0.5px solid var(--border); }
+
+    .btn-disabled {
+      background: var(--background);
+      color: var(--text-light);
+      border: 0.5px solid var(--border);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .web-btn {
+      margin: 0 20px 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .web-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+    footer {
+      margin-top: auto;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--text-light);
+      text-align: center;
+      border-top: 0.5px solid var(--border);
+      width: 100%;
+    }
+
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://elioschat.qzz.io/icon.png" alt="EliosChat" />
+    <span>EliosChat</span>
+  </header>
+
+  <div class="hero">
+    <img src="https://elioschat.qzz.io/icon.png" alt="EliosChat" />
+    <h1>Télécharger EliosChat</h1>
+    <p>Disponible sur Android, Windows et Linux. Choisissez votre plateforme et commencez à discuter.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon"><img src="android-logo.png" alt="Android" style="width:52px;height:52px;object-fit:contain" /></div>
+      <div class="badge new">Disponible</div>
+      <h2>Android</h2>
+      <a href="eliosChat_v1.2.0.apk" download class="btn btn-primary">⬇ Télécharger l'APK</a>
+      <span style="font-size:12px;color:var(--text-light);text-align:center">Android 7.0+ requis</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><img src="windows-logo.png" alt="Windows" style="width:52px;height:52px;object-fit:contain" /></div>
+      <div class="badge new">Disponible</div>
+      <h2>Windows</h2>
+      <a href="elioschat_setup_1.1.1.exe" download class="btn btn-primary">⬇ Télécharger .exe</a>
+      <span style="font-size:12px;color:var(--text-light);text-align:center">Windows 10+ requis</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><img src="linux-logo.png" alt="Linux" style="width:52px;height:52px;object-fit:contain" /></div>
+      <div class="badge new">Disponible</div>
+      <h2>Linux</h2>
+      <a href="elioschat_1.1.1_amd64.deb" download class="btn btn-primary">⬇ Télécharger .deb</a>
+      <span style="font-size:12px;color:var(--text-light);text-align:center">Ubuntu 20.04+ / Debian 10+ requis</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><img src="apple-logo.png" alt="iPhone" style="width:52px;height:52px;object-fit:contain" /></div>
+      <div class="badge unavailable">Indisponible</div>
+      <h2>iPhone</h2>
+      <a href="https://elioschat.qzz.io" class="btn btn-secondary">🌐 Version web</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><img src="apple-logo.png" alt="macOS" style="width:52px;height:52px;object-fit:contain" /></div>
+      <div class="badge unavailable">Indisponible</div>
+      <h2>macOS</h2>
+      <a href="https://elioschat.qzz.io" class="btn btn-secondary">🌐 Version web</a>
+      </div>
+
+  </div>
+
+  <a href="https://elioschat.qzz.io" class="web-btn">
+    🌐 Ouvrir dans le navigateur
+  </a>
+
+  <footer>
+    © 2026 EliosChat par <a href="https://elioschat.qzz.io/profil/03b42fc1-f860-43d0-86c6-321d2e2da313">liveweeeb</a>
+    · <a href="https://elioschat.qzz.io/privacy">Confidentialité</a>
+    · <a href="https://elioschat.qzz.io/legal">Mentions légales</a>
+  </footer>
+
+</body>
+</html>
